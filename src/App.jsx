@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/set-state-in-effect */
 import React, { useEffect, useRef, useState } from "react";
 import {
   motion,
@@ -11,11 +12,30 @@ import {
 // --- Product Data Configuration ---
 const PRODUCTS = [
   {
+    id: "mux_prompter",
+    name: "Mux Prompter",
+    icon: "/mux_prompter_icon.png",
+
+    badge: "NEW RELEASE",
+    badgeType: "sky",
+    platform: "Herdr Plugin",
+    description: (
+      <>
+        Fuzzy-pick and inject context-aware prompts into active Herdr panes.
+        <br />
+        Seamlessly resolve git diffs, logs, and files for AI coding assistants.
+      </>
+    ),
+    shortDescription: "Context-aware prompt injection for Herdr.",
+    link: "https://github.com/phine-apps/mux-prompter",
+    linkText: "View on GitHub",
+  },
+  {
     id: "markdown_link_assistant",
     name: "Markdown Link Assistant",
     icon: "/markdown_link_assistant.png",
 
-    badge: "NEW RELEASE",
+    badge: "Now Available",
     badgeType: "emerald",
     platform: "VS Code Extension",
     description: (
@@ -309,10 +329,10 @@ const ProductShowcase = ({ isActive, product, index }) => {
     violet: "group-hover:text-violet-300",
   }[product.badgeType];
 
-  // Docked position: 76px card + 10px gap, stacked from bottom
-  const cardHeight = 76;
-  const cardGap = 10;
-  const baseBottom = 48;
+  // Docked position: 64px card + 8px gap, stacked from bottom
+  const cardHeight = 64;
+  const cardGap = 8;
+  const baseBottom = 36;
   const dockedBottom = baseBottom + (PRODUCTS.length - 1 - index) * (cardHeight + cardGap);
   const zIndex = isIntroMode ? 70 : 60 - index;
 
@@ -398,7 +418,7 @@ const ProductShowcase = ({ isActive, product, index }) => {
         href={product.link}
         target="_blank"
         rel="noopener noreferrer"
-        className={`group relative border border-white/10 hover:border-white/30 rounded-2xl backdrop-blur-xl transition-all duration-500 hover:shadow-[0_0_30px_rgba(255,255,255,0.05)] p-3 flex items-center gap-3 bg-[#0a0f1c]/80 hover:-translate-y-1 w-full h-full overflow-hidden`}
+        className={`group relative border border-white/10 hover:border-white/30 rounded-2xl backdrop-blur-xl transition-all duration-500 hover:shadow-[0_0_30px_rgba(255,255,255,0.05)] p-2.5 flex items-center gap-3 bg-[#0a0f1c]/90 hover:-translate-y-1 w-full h-full overflow-hidden`}
       >
         <div className="rounded-xl overflow-hidden bg-black/50 border border-white/10 w-9 h-9 flex items-center justify-center shrink-0">
           <img
@@ -465,7 +485,7 @@ export default function App() {
         await controls.finished;
         setLoopCount((prev) => prev + 1);
         runLoop();
-      } catch (e) {
+      } catch {
         // Animation stopped
       }
     };
@@ -576,7 +596,7 @@ export default function App() {
         <div className="absolute inset-0 z-50 pointer-events-none px-20">
           <motion.div
             style={{ opacity: originTextOp }}
-            className="absolute left-20 top-1/4 max-w-lg"
+            className="absolute left-12 sm:left-20 top-12 sm:top-16 max-w-lg"
           >
             <h2 className="text-[10px] tracking-[2em] uppercase opacity-30 mb-6 font-bold">
               01 / Origin
