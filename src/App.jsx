@@ -12,11 +12,32 @@ import {
 // --- Product Data Configuration ---
 const PRODUCTS = [
   {
+    id: "ringobom",
+    name: "ringobom",
+    icon: "/ringobom_icon.png",
+
+    badge: "NEW RELEASE",
+    badgeType: "emerald",
+    platform: "macOS CLI",
+    description: (
+      <>
+        Unified, read-only workstation BOM &amp; inventory CLI for macOS
+        developers.
+        <br />
+        Audit apps, Homebrew, dev lockfiles, and AI agent/MCP configs in a
+        single deterministic snapshot.
+      </>
+    ),
+    shortDescription: "Workstation BOM & inventory CLI for macOS.",
+    link: "https://github.com/phine-apps/ringobom",
+    linkText: "View on GitHub",
+  },
+  {
     id: "mux_prompter",
     name: "Mux Prompter",
     icon: "/mux_prompter_icon.png",
 
-    badge: "NEW RELEASE",
+    badge: "Now Available",
     badgeType: "sky",
     platform: "Herdr Plugin",
     description: (
