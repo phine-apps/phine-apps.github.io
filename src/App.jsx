@@ -208,6 +208,7 @@ const PhiSymbol = ({ progress, rawProgress, color = "white", size = 180 }) => {
   const mergeX0 = useTransform(progress, [0.12, 0.24], [120, 0]);
   const circleEntryOpacity = useTransform(progress, [0.12, 0.2], [0, 1]);
   const axisPathLength = useTransform(progress, [0.15, 0.3], [0, 1]);
+  const axisPathSpacing = useMotionValue(2);
 
   const rotationY = useTransform(progress, [0, 1], [0, 1080]);
 
@@ -260,7 +261,11 @@ const PhiSymbol = ({ progress, rawProgress, color = "white", size = 180 }) => {
           stroke={color}
           strokeWidth="5"
           strokeLinecap="round"
-          style={{ x: mergeX1, pathLength: axisPathLength }}
+          style={{
+            x: mergeX1,
+            pathLength: axisPathLength,
+            pathSpacing: axisPathSpacing,
+          }}
         />
 
         <motion.g
