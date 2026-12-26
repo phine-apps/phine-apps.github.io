@@ -12,11 +12,33 @@ import {
 // --- Product Data Configuration ---
 const PRODUCTS = [
   {
+    id: "herdr_collie",
+    name: "Herdr Collie",
+    icon: "/herdr_collie_icon.png",
+
+    badge: "NEW RELEASE",
+    badgeType: "sky",
+    platform: "VS Code Extension",
+    description: (
+      <>
+        Seamless VS Code bridge for the Herdr multi-agent CLI/TUI platform.
+        <br />
+        Launch AI agents in isolated Git worktrees, monitor status, and close
+        the loop with inline reviews.
+      </>
+    ),
+    shortDescription: "VS Code bridge for Herdr AI agents.",
+    link: "https://marketplace.visualstudio.com/items?itemName=phine-apps.herdr-collie",
+    linkText: "Get it on VS Code Marketplace",
+    secondaryLink: "https://github.com/phine-apps/herdr-collie/",
+    secondaryLinkText: "View on GitHub",
+  },
+  {
     id: "ringobom",
     name: "ringobom",
     icon: "/ringobom_icon.png",
 
-    badge: "NEW RELEASE",
+    badge: "Now Available",
     badgeType: "emerald",
     platform: "macOS CLI",
     description: (
@@ -110,26 +132,6 @@ const PRODUCTS = [
     link: "https://chrome.google.com/webstore/detail/ifgpjpaahjajngacmophnepamkppgacm",
     linkText: "Get it on Chrome Web Store",
   },
-  {
-    id: "sidebark",
-    name: "Sidebark",
-    icon: "/sidebark_icon.png",
-
-    badge: "Now Available",
-    badgeType: "emerald",
-    platform: "Chrome Extension",
-    description: (
-      <>
-        The best way to use ChatGPT, Gemini, or ANY other site alongside your
-        browsing.
-        <br />A universal sidebar that keeps your tools open and your flow
-        uninterrupted.
-      </>
-    ),
-    shortDescription: "Your browser's new best friend.",
-    link: "https://chromewebstore.google.com/detail/sidebark/foglodkfmhggcmbmodgciegkknpemgcl",
-    linkText: "Get it on Chrome Web Store",
-  },
 ];
 
 // --- StarField Background Component ---
@@ -208,6 +210,7 @@ const PhiSymbol = ({ progress, rawProgress, color = "white", size = 180 }) => {
   const mergeX0 = useTransform(progress, [0.12, 0.24], [120, 0]);
   const circleEntryOpacity = useTransform(progress, [0.12, 0.2], [0, 1]);
   const axisPathLength = useTransform(progress, [0.15, 0.3], [0, 1]);
+  const axisPathSpacing = useMotionValue(2);
 
   const rotationY = useTransform(progress, [0, 1], [0, 1080]);
 
@@ -260,7 +263,11 @@ const PhiSymbol = ({ progress, rawProgress, color = "white", size = 180 }) => {
           stroke={color}
           strokeWidth="5"
           strokeLinecap="round"
-          style={{ x: mergeX1, pathLength: axisPathLength }}
+          style={{
+            x: mergeX1,
+            pathLength: axisPathLength,
+            pathSpacing: axisPathSpacing,
+          }}
         />
 
         <motion.g
@@ -368,57 +375,79 @@ const ProductShowcase = ({ isActive, product, index }) => {
         style={{ zIndex }}
         className="absolute inset-0 flex flex-col items-center justify-center text-center bg-black/40 backdrop-blur-sm"
       >
-        <a
-          href={product.link}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="group relative flex flex-col items-center gap-6 p-12 bg-transparent rounded-2xl"
-        >
-          <div className="rounded-xl overflow-hidden bg-black/50 border border-white/10 w-32 h-32 mb-4 flex items-center justify-center shrink-0">
-            <img
-              src={product.icon}
-              alt={`${product.name} Icon`}
-              className="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity"
-            />
-          </div>
-
-          <div className="flex flex-col items-center">
-            <div className="flex items-center gap-2 mb-2">
-              {product.platform && (
-                <span className="px-2 py-0.5 rounded text-[9px] font-medium tracking-wider uppercase border border-white/15 text-white/50 bg-white/5">
-                  {product.platform}
-                </span>
-              )}
-              <span
-                className={`px-2 py-0.5 rounded text-[9px] font-bold tracking-widest uppercase border ${badgeColors}`}
-              >
-                {product.badge}
-              </span>
+        <div className="group relative flex flex-col items-center gap-6 p-12 bg-transparent rounded-2xl">
+          <a
+            href={product.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex flex-col items-center"
+          >
+            <div className="rounded-xl overflow-hidden bg-black/50 border border-white/10 w-32 h-32 mb-10 flex items-center justify-center shrink-0">
+              <img
+                src={product.icon}
+                alt={`${product.name} Icon`}
+                className="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity"
+              />
             </div>
 
-            <h3
-              className={`font-light tracking-tight text-white ${hoverText} transition-colors text-6xl mb-4`}
-            >
-              {product.name}
-            </h3>
+            <div className="flex flex-col items-center">
+              <div className="flex items-center gap-2 mb-2">
+                {product.platform && (
+                  <span className="px-2 py-0.5 rounded text-[9px] font-medium tracking-wider uppercase border border-white/15 text-white/50 bg-white/5">
+                    {product.platform}
+                  </span>
+                )}
+                <span
+                  className={`px-2 py-0.5 rounded text-[9px] font-bold tracking-widest uppercase border ${badgeColors}`}
+                >
+                  {product.badge}
+                </span>
+              </div>
 
-            <motion.p
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.5 }}
-              className="text-lg text-gray-300 font-light max-w-2xl leading-relaxed mb-8"
-            >
-              {product.description}
-            </motion.p>
+              <h3
+                className={`font-light tracking-tight text-white ${hoverText} transition-colors text-6xl mb-4`}
+              >
+                {product.name}
+              </h3>
 
-            <div className="flex items-center gap-2 text-[10px] tracking-widest uppercase text-white/60 group-hover:text-white transition-colors mt-2 border border-white/20 px-6 py-3 rounded-full hover:bg-white/10">
+              <motion.p
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.5 }}
+                className="text-lg text-gray-300 font-light max-w-2xl leading-relaxed mb-4"
+              >
+                {product.description}
+              </motion.p>
+            </div>
+          </a>
+
+          <div className="flex flex-wrap items-center justify-center gap-3 mt-2">
+            <a
+              href={product.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group/btn flex items-center gap-2 text-[10px] tracking-widest uppercase text-white/60 hover:text-white transition-colors border border-white/20 px-6 py-3 rounded-full hover:bg-white/10"
+            >
               <span>{product.linkText}</span>
-              <span className="group-hover:translate-x-1 transition-transform">
+              <span className="group-hover/btn:translate-x-1 transition-transform">
                 →
               </span>
-            </div>
+            </a>
+            {product.secondaryLink && (
+              <a
+                href={product.secondaryLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group/btn flex items-center gap-2 text-[10px] tracking-widest uppercase text-white/60 hover:text-white transition-colors border border-white/20 px-6 py-3 rounded-full hover:bg-white/10"
+              >
+                <span>{product.secondaryLinkText}</span>
+                <span className="group-hover/btn:translate-x-1 transition-transform">
+                  →
+                </span>
+              </a>
+            )}
           </div>
-        </a>
+        </div>
       </motion.div>
     );
   }
